@@ -1,126 +1,70 @@
-import React from 'react';
-import { BsPatchCheckFill } from 'react-icons/bs';
-import "../app/globals.css";
+import { experience } from "../lib/content";
+import SectionHead, { Dot, Em } from "./section-head";
 
-const Experience = () => {
-    return (
-        <section id="experience" className="py-16">
-            <div className="flex items-center justify-center">
-                <div className="eurostile animate-slide-up text-center">
-                    <h5 className="sm:text-[18px] text-[15px] text-white">
-                        What Skills I Have
-                    </h5>
-                    <h1 className="sm:text-[30px] text-[24px] font-medium mt-3 text-white">
-                        MY EXPERIENCE
-                    </h1>
-                </div>
+export default function Experience() {
+  return (
+    <section id="experience" className="wrap pt-28 sm:pt-36 lg:pt-44">
+      <SectionHead
+        index="02"
+        label="Experience"
+        title={
+          <>
+            Where I&apos;ve <Em>worked</Em>
+            <Dot />
+          </>
+        }
+        intro="Full-stack engineering and AI-powered products, from MERN apps to RAG pipelines."
+      />
+
+      <ol className="space-y-5">
+        {experience.map((r, i) => (
+          <li
+            key={r.company}
+            className="reveal glass glass-hover grid gap-x-12 gap-y-6 rounded-[28px] p-6 sm:p-9 lg:grid-cols-12"
+          >
+            {/* Dates */}
+            <div className="lg:col-span-3">
+              <p className="font-mono text-[12px] uppercase tracking-[0.1em] tabular-nums text-ink">
+                {r.start} — {r.end}
+              </p>
+              {r.current && (
+                <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-accent px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-on-accent">
+                  <span className="h-1.5 w-1.5 rounded-full bg-on-accent" />
+                  Current
+                </p>
+              )}
+              <p className="mt-6 hidden font-display text-[64px] font-[300] leading-none text-ink/10 lg:block">
+                0{i + 1}
+              </p>
             </div>
 
-            <div className="container grid grid-cols-1 md:grid-cols-2 gap-8 eurostile sm:mt-12 mt-8 animate-slide-up">
+            {/* Role */}
+            <div className="lg:col-span-9">
+              <h3 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] font-[380] leading-[1.02] tracking-[-0.03em]">
+                {r.company}
+              </h3>
+              <p className="mt-2 text-[16px] italic text-muted">{r.title}</p>
 
-                {/* Frontend */}
-                <div className="bg-[#0f0b2f] rounded-xl p-6 hover:border-[#4738bc] transition-all hover:bg-transparent border border-transparent">
-                    <h3 className="text-center sm:text-2xl text-xl mb-6">
-                        FRONTEND
-                    </h3>
+              <ul className="mt-6 max-w-3xl space-y-3">
+                {r.points.map((p) => (
+                  <li key={p} className="relative pl-5 text-[16px] leading-[1.65] text-ink/85">
+                    <span className="absolute left-0 top-[0.75em] h-px w-3 bg-accent" aria-hidden />
+                    {p}
+                  </li>
+                ))}
+              </ul>
 
-                    <div className="grid grid-cols-2 gap-6 text-[13px] sm:text-[16px]">
-                        {[
-                            "React.js",
-                            "Next.js",
-                            "TypeScript",
-                            "JavaScript",
-                            "Redux",
-                            "Tailwind CSS",
-                            "Material UI",
-                            "HTML & CSS",
-                        ].map((skill) => (
-                            <div key={skill} className="flex items-center">
-                                <BsPatchCheckFill className="text-[#4738bc]" />
-                                <span className="ml-2">{skill}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Backend */}
-                <div className="bg-[#0f0b2f] rounded-xl p-6 hover:border-[#4738bc] transition-all hover:bg-transparent border border-transparent">
-                    <h3 className="text-center sm:text-2xl text-xl mb-6">
-                        BACKEND
-                    </h3>
-
-                    <div className="grid grid-cols-2 gap-6 text-[13px] sm:text-[16px]">
-                        {[
-                            "FastAPI",
-                            "Node.js",
-                            "Express.js",
-                            "Python",
-                            "REST APIs",
-                            "WebSockets",
-                            "JWT Auth",
-                            "SQL",
-                        ].map((skill) => (
-                            <div key={skill} className="flex items-center">
-                                <BsPatchCheckFill className="text-[#4738bc]" />
-                                <span className="ml-2">{skill}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* AI & Cloud */}
-                <div className="bg-[#0f0b2f] rounded-xl p-6 hover:border-[#4738bc] transition-all hover:bg-transparent border border-transparent">
-                    <h3 className="text-center sm:text-2xl text-xl mb-6">
-                        AI & CLOUD
-                    </h3>
-
-                    <div className="grid grid-cols-2 gap-6 text-[13px] sm:text-[16px]">
-                        {[
-                            "OpenAI API",
-                            "LangChain",
-                            "LangGraph",
-                            "RAG",
-                            "ChromaDB",
-                            "Prompt Engineering",
-                            "AWS",
-                            "Lambda & S3",
-                        ].map((skill) => (
-                            <div key={skill} className="flex items-center">
-                                <BsPatchCheckFill className="text-[#4738bc]" />
-                                <span className="ml-2">{skill}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Database & Tools */}
-                <div className="bg-[#0f0b2f] rounded-xl p-6 hover:border-[#4738bc] transition-all hover:bg-transparent border border-transparent">
-                    <h3 className="text-center sm:text-2xl text-xl mb-6">
-                        DATABASE & TOOLS
-                    </h3>
-
-                    <div className="grid grid-cols-2 gap-6 text-[13px] sm:text-[16px]">
-                        {[
-                            "PostgreSQL",
-                            "MongoDB",
-                            "Git",
-                            "GitHub",
-                            "npm",
-                            "Yarn",
-                            "Agile",
-                            "Jira",
-                        ].map((skill) => (
-                            <div key={skill} className="flex items-center">
-                                <BsPatchCheckFill className="text-[#4738bc]" />
-                                <span className="ml-2">{skill}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {r.tags.map((t) => (
+                  <li key={t} className="tag text-muted">
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </div>
-        </section>
-    );
-};
-
-export default Experience;
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

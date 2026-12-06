@@ -1,52 +1,66 @@
-/* eslint-disable react/no-unescaped-entities */
-import React from 'react';
-import { FaAward } from 'react-icons/fa';
-import { FiUsers } from 'react-icons/fi';
-import { VscFolderLibrary } from 'react-icons/vsc';
-import Image from 'next/image';
+import { about } from "../lib/content";
+import SectionHead, { Dot, Em } from "./section-head";
 
-const About = () => {
-    return (
-        <div id="about">
-            <div className='flex item center justify-center animate-slide-up'>
-                <div className='eurostile'>
-                    <h5 className='sm:text-[18px] text-[15px]'>Get To Know</h5>
-                    <h1 className='sm:text-[30px] text-[24px] -ml-4 sm:-ml-5 font-medium mt-3'> About Me</h1>
-                </div>
-            </div>
+export default function About() {
+  return (
+    <section id="about" className="wrap pt-24 sm:pt-32 lg:pt-40">
+      <SectionHead
+        index="01"
+        label="About"
+        title={
+          <>
+            Clean code, <Em>user-centric</Em> products
+            <Dot />
+          </>
+        }
+        intro={about.lede}
+      />
 
-            <div className="flex justify-between gap-8 sm:mt-12 mt-8 eurostile">
-                <div className="sm:w-[100%] animate-slide-up">
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <article className="about__card bg-[#0f0b2f] rounded-lg py-14 text-center transition-all hover:bg-transparent border border-transparent hover:border-[#4738bc]">
-                            <FaAward className='text-[#4738bc] text-4xl mx-auto mb-3' />
-                            <h5 className="text-white">EXPERIENCE</h5>
-                            <div className="text-gray-400 mt-2">2 + Years Working</div>
-                        </article>
+      {/* Metrics */}
+      <dl className="grid grid-cols-3 gap-3 sm:gap-5">
+        {about.metrics.map((m, i) => (
+          <div
+            key={m.label}
+            className="reveal glass glass-hover flex flex-col-reverse justify-end rounded-[24px] px-4 py-6 sm:rounded-[28px] sm:px-8 sm:py-10"
+            data-delay={i * 90}
+          >
+            <dt className="mt-3 text-[12.5px] leading-snug text-muted sm:text-[15px]">{m.label}</dt>
+            <dd className="font-display text-[clamp(2.3rem,7vw,5.6rem)] font-[340] leading-none tracking-[-0.04em]">
+              {m.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-                        <article className="about__card bg-[#0f0b2f] rounded-lg py-14 text-center transition-all hover:bg-transparent border border-transparent hover:border-[#4738bc]">
-                            <FiUsers className='text-[#4738bc] text-4xl mx-auto mb-3' />
-                            <h5 className="text-white">CLIENTS</h5>
-                            <div className="text-gray-400 mt-2">5 + World Wide</div>
-                        </article>
+      {/* Focus areas */}
+      <div className="mt-16 grid gap-x-12 gap-y-8 sm:mt-24 lg:grid-cols-12">
+        <p className="eyebrow reveal lg:col-span-3 lg:pt-8">What I work on</p>
+        <ol className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:col-span-9">
+          {about.focus.map((f, i) => (
+            <li
+              key={f.title}
+              className="reveal glass glass-hover rounded-[24px] p-6 sm:p-7"
+              data-delay={(i % 2) * 100}
+            >
+              <span className="font-mono text-[11px] text-accent">0{i + 1}</span>
+              <h3 className="mt-4 font-display text-[26px] font-[400] leading-tight tracking-tight">{f.title}</h3>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{f.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
 
-                        <article className="about__card bg-[#0f0b2f] rounded-lg py-14 text-center transition-all hover:bg-transparent border border-transparent hover:border-[#4738bc]">
-                            <VscFolderLibrary className='text-[#4738bc] text-4xl mx-auto mb-3' />
-                            <h5 className="text-white">PROJECTS</h5>
-                            <div className="text-gray-400 mt-2">20 + Completed</div>
-                        </article>
-                    </div>
-                    <p className="text-gray-400 sm:mt-8 mt-6">
-                        I'm a Full Stack Software Engineer with 2+ years of experience building scalable web applications and AI-powered solutions. I specialize in React.js, Next.js, TypeScript, FastAPI, Node.js, and Python, with hands-on experience integrating OpenAI APIs, LangChain, and RAG-based applications. Passionate about writing clean, maintainable code and delivering high-performance, user-centric products.
-                    </p>
-                    <div className='flex item center justify-center'>
-                        <a href="#contact" className='sm:mt-8 mt-6 sm:text-[18px] text-[15px]'>Let's Talk</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    );
+      {/* Education */}
+      <div className="reveal glass mt-5 grid gap-3 rounded-[24px] px-6 py-5 sm:px-7 lg:grid-cols-12 lg:gap-12">
+        <p className="eyebrow self-center lg:col-span-3">Education</p>
+        <p className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 lg:col-span-9">
+          <span className="text-[17px]">
+            <span className="font-display text-[22px] italic">{about.education.degree}</span>
+            <span className="text-muted">, {about.education.school}</span>
+          </span>
+          <span className="font-mono text-[12px] tabular-nums text-muted">{about.education.years}</span>
+        </p>
+      </div>
+    </section>
+  );
 }
-
-export default About;

@@ -2,73 +2,276 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Theme tokens (space-separated RGB so Tailwind can add alpha) ---------- */
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --paper: 243 239 230;
+  --soft: 233 228 217;
+  --ink: 21 20 16;
+  --muted: 104 100 90;
+  --accent: 196 54 20;
+  --on-accent: 255 250 242;
+
+  --invert-bg: 21 20 16;
+  --invert-fg: 243 239 230;
+  --invert-muted: 163 158 146;
+  --invert-accent: 255 112 66;
+
+  /* Glass surfaces (full rgb()/alpha values) */
+  --glass: 255 252 246 / 0.42;
+  --glass-hover: 255 252 246 / 0.6;
+  --glass-edge: 255 255 255 / 0.7;
+  --glass-ring: 21 20 16 / 0.06;
+  --glass-hi: 255 255 255 / 0.75;
+  --glass-shadow: 90 50 20 / 0.16;
+
+  /* Ambient glow behind the glass */
+  --blob-1: 255 128 80;
+  --blob-2: 246 186 104;
+  --blob-3: 226 140 160;
+  --blob-o: 0.42;
+
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+[data-theme="dark"] {
+  --paper: 17 16 13;
+  --soft: 27 25 21;
+  --ink: 236 231 220;
+  --muted: 152 147 135;
+  --accent: 255 112 66;
+  --on-accent: 24 12 6;
+
+  --invert-bg: 28 26 21;
+  --invert-fg: 236 231 220;
+  --invert-muted: 152 147 135;
+  --invert-accent: 255 112 66;
+
+  --glass: 255 255 255 / 0.045;
+  --glass-hover: 255 255 255 / 0.075;
+  --glass-edge: 255 255 255 / 0.1;
+  --glass-ring: 0 0 0 / 0.25;
+  --glass-hi: 255 255 255 / 0.09;
+  --glass-shadow: 0 0 0 / 0.5;
+
+  --blob-1: 255 112 66;
+  --blob-2: 214 140 52;
+  --blob-3: 168 78 110;
+  --blob-o: 0.2;
+
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Paper colour lives on <html>; <body> stays transparent so the fixed
+   ambient glow (z-index:-10) shows through between the glass panels. */
+html {
+  background: rgb(var(--paper));
+  overflow-x: clip;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: transparent;
+  position: relative;
+  isolation: isolate;
+  color: rgb(var(--ink));
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* A whisper of paper grain. Fixed, non-interactive, very low opacity. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+[data-theme="dark"] body::before {
+  opacity: 0.1;
+  filter: invert(1);
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Type helpers ---------- */
+.font-display {
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+  font-optical-sizing: auto;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.16em] text-muted;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.1em] leading-none;
+    border-color: color-mix(in srgb, currentColor 28%, transparent);
+  }
+
+  /* Underline that draws in from the left */
+  .u-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .u-link:hover,
+  .u-link:focus-visible {
+    background-size: 100% 1px;
   }
 }
 
-@font-face {
-  font-family: "Eurostile";
-  src: url("../public/fonts/eurostile/regular.woff");
-  font-weight: 400;
-  font-style: normal;
+/* ---------- Motion ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* No will-change here: it would turn every revealed block into a
+     backdrop root and stop nested glass from blurring the page behind. */
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
 }
 
-@font-face {
-  font-family: "Eurostile";
-  src: url("../public/fonts/eurostile/semi-bold.woff");
-  font-weight: 600;
-  font-style: normal;
+/* ---------- Glass ---------- */
+.glass {
+  background: rgb(var(--glass));
+  border: 1px solid rgb(var(--glass-edge));
+  box-shadow:
+    inset 0 1px 0 rgb(var(--glass-hi)),
+    0 0 0 1px rgb(var(--glass-ring)),
+    0 24px 48px -28px rgb(var(--glass-shadow));
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
 }
 
-@font-face {
-  font-family: "Eurostile";
-  src: url("../public/fonts/eurostile/bold.woff");
-  font-weight: 700;
-  font-style: normal;
+/* Glass on the dark contact band (same in both themes) */
+.glass-dark {
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 30px 60px -30px rgb(0 0 0 / 0.6);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
 }
 
-.eurostile {
-  font-family: Eurostile;
+/* Declared after .reveal so its transition list wins on shared elements */
+.glass-hover {
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.35s ease, border-color 0.35s ease;
+}
+.glass-hover:hover {
+  background: rgb(var(--glass-hover));
+  transform: translateY(-3px);
 }
 
-@keyframes slide-up {
-  0% {
-    transform: translateY(35px); 
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0); 
-    opacity: 1; 
-  }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  padding: 0.5rem 0.9rem;
+  font-size: 14.5px;
+  line-height: 1;
+  background: rgb(var(--ink) / 0.045);
+  border: 1px solid rgb(var(--ink) / 0.09);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.chip:hover {
+  border-color: rgb(var(--accent) / 0.5);
+  color: rgb(var(--accent));
+}
+.chip-hot {
+  background: rgb(var(--accent) / 0.12);
+  border-color: rgb(var(--accent) / 0.4);
+  color: rgb(var(--accent));
 }
 
-.animate-slide-up {
-  animation: slide-up 1s ease-out; 
+/* ---------- Ambient glow ---------- */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: var(--blob-o);
+  animation: drift 28s ease-in-out infinite alternate;
+}
+.blob-a {
+  width: max(44vw, 340px);
+  height: max(44vw, 340px);
+  left: -12vw;
+  top: -12vh;
+  background: rgb(var(--blob-1));
+}
+.blob-b {
+  width: max(36vw, 300px);
+  height: max(36vw, 300px);
+  right: -10vw;
+  top: 28vh;
+  background: rgb(var(--blob-2));
+  animation-duration: 34s;
+  animation-delay: -9s;
+}
+.blob-c {
+  width: max(32vw, 280px);
+  height: max(32vw, 280px);
+  left: 28vw;
+  bottom: -18vh;
+  background: rgb(var(--blob-3));
+  animation-duration: 40s;
+  animation-delay: -16s;
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
+  100% { transform: translate3d(-4vw, 8vh, 0) scale(0.96); }
 }
 
+/* Hero headline: each line slides up out of a mask */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line > span {
+  display: inline-block;
+}
+
+/* Theme toggle icon swap, no JS state needed */
+.icon-sun { display: none; }
+[data-theme="dark"] .icon-sun { display: inline-block; }
+[data-theme="dark"] .icon-moon { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-rise, .animate-ping2, .blob { animation: none !important; }
+  .glass-hover:hover { transform: none; }
+}

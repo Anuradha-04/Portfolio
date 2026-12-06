@@ -1,42 +1,43 @@
-import Image from 'next/image';
-import React from 'react';
-import { BsInstagram, BsGithub, BsLinkedin, BsTwitter } from 'react-icons/bs';
+import { FiGithub, FiLinkedin } from "react-icons/fi";
+import { nav, profile } from "../lib/content";
 
-const Footer = () => {
-    return (
-        <div className='relative'>
-            <div className="bg-primary py-12 text-white text-sm text-center mt-28 eurostile sm:mx-16 mx-6">
-                <a href="#" className="text-2xl font-semibold block mb-8 animate-slide-up">ANURADHA SINGH</a>
-                <div className="flex flex-wrap justify-center lg:gap-8 sm:gap-6 gap-4 mb-12 sm:text-[18px] text-[15px]">
-                    <div>
-                        <a href="#" className="text-white hover:text-gray-300 cursor-pointer">Home</a>
-                    </div>
-                    <div>
-                        <a href="#about" className="text-white hover:text-gray-300">About</a>
-                    </div>
-                    <div>
-                        <a href="#experience" className="text-white hover:text-gray-300">Experience</a>
-                    </div>
-                    <div>
-                        <a href="#portfolio" className="text-white hover:text-gray-300">Portfolio</a>
-                    </div>
-                    <div>
-                        <a href="#testimonials" className="text-white hover:text-gray-300">Testimonials</a>
-                    </div>
-                    <div>
-                        <a href="#contact" className="text-white hover:text-gray-300">Contact</a>
-                    </div>
-                </div>
-                <div className="flex justify-center gap-10 mb-16 sm:text-[22px] text-[18px]">
-                    <a href='https://www.linkedin.com/in/anuradha-singh-230b8b253/' target="_blank" className="text-white hover:text-gray-300"><BsLinkedin /></a>
-                    <a href='https://github.com/Anuradha-04' target="_blank" className="text-white hover:text-gray-300"><BsGithub /></a>
-                </div>
-                <div className="text-gray-300 sm:text-[16px] text-[14px]">
-                    <div>&copy; Anuradha Singh Personal Website. All rights riversed.</div>
-                </div>
-            </div>
+export default function Footer() {
+  return (
+    <footer className="bg-invert text-invert-fg">
+      <div className="wrap">
+       <div className="border-t border-invert-fg/15 py-10">
+        <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-display text-[clamp(2.4rem,6vw,4.5rem)] font-[350] italic leading-none tracking-[-0.03em]">
+              {profile.name}
+              <span className="text-invert-accent">.</span>
+            </p>
+            <p className="mt-3 text-[14px] text-invert-muted">{profile.role}</p>
+          </div>
+
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14.5px] text-invert-muted">
+              {nav.map((n) => (
+                <li key={n.id}>
+                  <a href={`#${n.id}`} className="u-link pb-0.5 transition-colors hover:text-invert-fg">
+                    {n.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-    );
-}
 
-export default Footer;
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-invert-fg/10 pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-invert-muted">
+          <p>© {new Date().getFullYear()} {profile.name}</p>
+          <ul className="flex items-center gap-4 text-base">
+            <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="transition-colors hover:text-invert-accent"><FiLinkedin /></a></li>
+            <li><a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="transition-colors hover:text-invert-accent"><FiGithub /></a></li>
+          </ul>
+          <a href="#top" className="u-link pb-0.5 transition-colors hover:text-invert-fg">Back to top ↑</a>
+        </div>
+       </div>
+      </div>
+    </footer>
+  );
+}
